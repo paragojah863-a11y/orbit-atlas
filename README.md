@@ -16,9 +16,10 @@ After enabling GitHub Pages, add your published URL here:
 
 - **Explore the planets:** browse all eight planets, search by name or description, and filter by rocky worlds, gas giants, and ice giants.
 - **Open field notes:** read an accessible detail panel with introductory facts and links to NASA's primary-source pages.
-- **Save notes:** bookmark planets and missions. Saved IDs are stored locally in your browser with `localStorage`; no account is needed.
-- **Convert distances:** convert astronomical units (AU) into kilometres using the approximate value 1 AU = 149,597,870.7 km.
-- **Test your knowledge:** answer a short multiple-choice quiz and read the explanation for each answer.
+- **Save notes:** bookmark planets and missions. Saved IDs are stored locally in your browser with `localStorage`; no account is needed. Open the Saved panel in the header to revisit or remove them.
+- **Convert distances:** convert astronomical units (AU) into kilometres and light-travel time (1 AU = 149,597,870.7 km; light speed 299,792.458 km/s), or fill in a planet’s average distance from the Sun with one tap.
+- **Test your knowledge:** answer a shuffled six-question quiz, read the explanation for each answer, and see your score.
+- **Share a field note:** opening a note adds `?note=mars` (or another id) to the address bar, so you can link straight to it. Press `/` to jump to search.
 - **Use it on mobile:** the layout adapts to phones, tablets, and desktop screens.
 
 ## Preview
@@ -120,7 +121,6 @@ The project aims to support keyboard navigation, visible focus states, labelled 
 
 Ideas for future contributions (not promises or completed features):
 
-- Add a dedicated saved-notes view with remove and open actions.
 - Add more celestial objects, such as dwarf planets, moons, asteroids, and comets.
 - Add a glossary for common astronomy terms.
 - Add optional NASA image integration with a documented, user-provided API key.

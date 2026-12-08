@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e18">
   <meta name="description" content="Orbit Atlas is a calm, interactive guide to the worlds and missions of our solar system.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Orbit Atlas — A field guide to our cosmic neighbourhood">
+  <meta property="og:description" content="Explore the eight planets, landmark missions, and the scale of space. No account needed.">
+  <meta property="og:url" content="https://paragojah863-a11y.github.io/orbit-atlas/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23e8a27d'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='9' fill='none' stroke='%23e8a27d' stroke-width='4' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
   <title>Orbit Atlas — A field guide to our cosmic neighbourhood</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,12 +20,13 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Orbit Atlas home"><span class="brand-mark">✳</span><span>ORBIT<span class="brand-light"> ATLAS</span></span></a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="#explore">Explore</a>
+      <a class="nav-link" href="#explore">Explore</a>
       <a class="nav-link" href="#missions">Missions</a>
       <a class="nav-link" href="#toolkit">Toolkit</a>
     </nav>
@@ -51,15 +58,17 @@
     <section class="section shell" id="explore">
       <div class="section-heading"><div><p class="eyebrow">01 — THE WORLDS</p><h2>Eight planets.<br><span>Countless stories.</span></h2></div><p class="section-aside">From scorched rock to frozen giants, every world has its own personality. Search, filter, and open a field note.</p></div>
       <div class="explore-toolbar">
-        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search a world..." autocomplete="off" aria-label="Search planets"></label>
-        <div class="filter-row" id="planetFilters" aria-label="Filter planets">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search a world (press /)" autocomplete="off" aria-label="Search planets"></label>
+        <div class="filter-row" id="planetFilters" role="group" aria-label="Filter planets">
           <button class="filter-chip active" data-filter="all" type="button">All worlds</button>
           <button class="filter-chip" data-filter="terrestrial" type="button">Rocky</button>
           <button class="filter-chip" data-filter="gas" type="button">Gas giants</button>
           <button class="filter-chip" data-filter="ice" type="button">Ice giants</button>
         </div>
       </div>
-      <div class="world-grid" id="planetGrid" aria-live="polite"></div>
+      <p class="sr-only" id="resultCount" role="status"></p>
+      <div class="world-grid" id="planetGrid"></div>
+      <noscript><p class="empty-state">Orbit Atlas needs JavaScript to show planets and missions.</p></noscript>
       <p class="empty-state" id="planetEmpty" hidden>No worlds match that search. Try another name or filter.</p>
       <div class="source-note">Planet overview and classification: <a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noreferrer">NASA Solar System Facts ↗</a></div>
     </section>
@@ -80,8 +89,10 @@
           <h3>Distance converter</h3><p>One astronomical unit (AU) is the average Earth–Sun distance: about 149.6 million kilometres.</p>
           <label class="field-label" for="auInput">Astronomical units (AU)</label>
           <div class="converter-input"><input id="auInput" type="number" min="0" step="any" value="1"><span>AU</span></div>
+          <div class="filter-row preset-row" id="auPresets" role="group" aria-label="Fill in a planet’s average distance from the Sun"></div>
           <div class="conversion-result"><span>APPROX. DISTANCE</span><strong id="kmResult">149.6 million km</strong></div>
-          <p class="tiny-note">Approximation based on 1 AU = 149,597,870.7 km. <a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noreferrer">NASA ↗</a></p>
+          <div class="conversion-result"><span>LIGHT TRAVEL TIME</span><strong id="lightResult">8.3 minutes</strong></div>
+          <p class="tiny-note">Approximation based on 1 AU = 149,597,870.7 km and light speed of 299,792.458 km/s. Planet shortcuts use average distance from the Sun. <a href="https://science.nasa.gov/solar-system/solar-system-facts/" target="_blank" rel="noreferrer">NASA ↗</a></p>
         </article>
         <article class="tool-card quiz-card">
           <div class="tool-card-top"><span class="tool-index">TOOL 02</span><span class="tool-icon" aria-hidden="true">?</span></div>
